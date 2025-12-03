@@ -1,0 +1,113 @@
+package net.torosamy.torosamyChat.format;
+
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.ComponentBuilder;
+import net.md_5.bungee.api.chat.*;
+
+import net.torosamy.torosamyChat.api.TorosamyChatAPI;
+import net.torosamy.torosamyChat.utils.ColorUtil;
+import net.torosamy.torosamyChat.utils.ConfigUtil;
+import net.torosamy.torosamyCore.utils.MessageUtil;
+import org.bukkit.Bukkit;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class Channel {
+    private List<String> enableWorld = new ArrayList<>();
+    
+    private List<ChannelModule> modules = new ArrayList<>();
+    
+    private String permission;
+    
+    private int priority;
+    
+    private String name;
+    
+    private String whoCanReceive;
+    
+    public Channel(ConfigurationSection yml, String name) {
+        this.name = name.replace(".yml","").replace(".yaml","");
+        permission = yml.getString("setting.permission", "anyone");
+        priority = yml.getInt("setting.priority", 100);
+        enableWorld.addAll(yml.getStringList("setting.enabled-world"));
+        whoCanReceive = yml.getString("setting.who-can-receive", "All");
+
+        ConfigurationSection moduleSection = yml.getConfigurationSection("module");
+
+        if (moduleSection != null) {
+            for (String moduleName : moduleSection.getKeys(false)) {
+                ConfigurationSection config = moduleSection.getConfigurationSection(moduleName);
+                
+                if (config == null) {
+                    continue;
+                }
+                modules.add(new ChannelModule(config, moduleName));                
+            }
+        }
+
+    }
+
+    public Component getTextComponent(Player player, String originalMessage) {
+        List<Component> components = new ArrayList<>();
+        
+        for (ChannelModule module : modules) {
+            Component component = module.getTextComponent(player, originalMessage);
+            if (component == null) {
+                continue;
+            }
+            components.add(component);
+        }
+
+
+        return MessageUtil.component(components);
+    }
+    private List<Player> getPlayersInSameChannel() {
+        List<Player> players = new ArrayList<>();
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            if (TorosamyChatAPI.getToggle(player).getChannelName().equals(name)) {
+                players.add(player);
+            }
+        }
+        return players;
+    }
+    private List<Player> getPlayersInEnabledWorld() {
+        List<Player> players = new ArrayList<>();
+
+        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
+            if (!enableWorld.contains(onlinePlayer.getWorld().getName())) {
+                continue;
+            }
+            
+            players.add(onlinePlayer);
+        }
+        return players;
+    }
+    public List<Player> getReceiverList() {
+        if ("World".equals(whoCanReceive)) {
+            return getPlayersInEnabledWorld();
+        }
+
+        if ("Channel".equals(whoCanReceive)) {
+            return getPlayersInSameChannel();
+        }
+
+        return new ArrayList<>(Bukkit.getOnlinePlayers());
+    }
+
+    
+    public String getPermission() {
+        return permission;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+}

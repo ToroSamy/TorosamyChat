@@ -1,0 +1,46 @@
+setting:
+  enabled: true
+  priority: 0
+  permission: 'torosamychat.channels.player'
+  # All World Channel
+  who-can-receive: All
+  # when who-can-receive: World
+  enable-world: []
+module:
+  world:
+    text: '&6[%multiverse-core_alias%&6]'
+    permission: 'set.chat.world'
+    command: '/tpahere %player_name%'
+    hover:
+      - '&e&l请求玩家传送到该位置'
+  guild:
+    text: '&6[%guild_prefix%&6]'
+    permission: 'set.chat.guild'
+    command: '/guild open %guild_name%'
+    hover:
+      - '&e&l点击查看该公会信息'
+  tag:
+    text: '&6[%deluxetags_tag%&6]'
+    permission: 'set.chat.tag'
+    command: '/tags'
+    hover:
+      - '&e&l点击打开头衔背包'
+  
+  prefix:
+    text: '&6[%vault_prefix%&6]'
+    permission: 'set.chat.prefix'
+    command: '/tpa %player_name%'
+    hover:
+      - '&e&l点击请求传送到该玩家位置'
+  player:
+    text: '&f%player_name%: '
+    permission: 'anyone'
+    command: '/chat ignore %player_name%'
+    hover:
+      - '&e&l点击屏蔽该玩家消息'
+  msg:
+    text: '%message%'
+    permission: 'anyone'
+    command: '@%player_name%'
+    hover:
+      - '&e&l点击@该玩家'

@@ -1,0 +1,36 @@
+chat-format:
+  default-channel: 'player' 
+  default-color: "&f"
+  use-color-permission: "torosamychat.color.use"
+mention:
+  force-mention-permission: 'torosamychat.mention.force'
+  player:
+    permission: 'torosamychat.mention.player'
+    target: '@'
+    format: '&b[%target%]'
+  everyone:
+    permission: 'torosamychat.mention.everyone'
+    target: '[at]'
+    format: '&b[所有人]'
+display:
+  item:
+    enabled: true
+    permission: 'torosamychat.display.item'
+    key: "[item]"
+    format: "&6[ %item% &6]"
+  inventory:
+    enabled: true
+    permission: 'torosamychat.display.inventory'
+    key: "[inv]"
+    format: "&6[ %player_name%的背包 ]"
+  enderchest:
+    enabled: true
+    permission: 'torosamychat.display.enderchest'
+    key: "[ender]"
+    format: "&6[ %player_name%的末影箱 ]"
+speech-tic-suffix: "喵"
+speech-tic-sound: "ENTITY_CAT_AMBIENT"
+speech-tic-sound-volume: 1
+speech-tic-sound-pitch: 1
+speech-tic-distance: 16
+    

@@ -1,0 +1,21 @@
+setting:
+  enabled: true
+  priority: 1
+  permission: 'torosamychat.channels.admin'
+  # All World Channel
+  who-can-receive: All
+  # when who-can-receive: World
+  enable-world: []
+module:
+  player:
+    text: '&b[游戏][龙猫]: '
+    permission: 'anyone'
+    command: '/tell %player_name% '
+    hover:
+      - '&e&l点击悄悄和服主说'
+  msg:
+    text: '%message%'
+    permission: 'anyone'
+    command: '@%player_name%'
+    hover:
+      - '&e&l点击@服主'
