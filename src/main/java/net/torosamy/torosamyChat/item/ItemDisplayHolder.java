@@ -2,7 +2,7 @@ package net.torosamy.torosamyChat.item;
 
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import net.torosamy.torosamyCore.inventory.InventoryBlockerHolder;
+import net.torosamy.torosamyCore.inventory.MenuBlockerHolder;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
@@ -19,7 +19,7 @@ public class ItemDisplayHolder{
     }
     
     public static UUID createItemDisplay(Player player) {
-        Inventory displayInv = Bukkit.createInventory(InventoryBlockerHolder.INVENTORY_BLOCKER_HOLDER, 9, MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
+        Inventory displayInv = Bukkit.createInventory(MenuBlockerHolder.INVENTORY_BLOCKER_HOLDER, 9, MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
         
         ItemStack itemToDisplay = player.getEquipment().getItemInMainHand();
         
@@ -40,7 +40,7 @@ public class ItemDisplayHolder{
         UUID displayId = UUID.randomUUID();
         PlayerInventory pInv = player.getInventory();
         
-        Inventory displayInv = Bukkit.createInventory(InventoryBlockerHolder.INVENTORY_BLOCKER_HOLDER, 45, MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
+        Inventory displayInv = Bukkit.createInventory(MenuBlockerHolder.INVENTORY_BLOCKER_HOLDER, 45, MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
         
         ItemStack[] contents = pInv.getContents();
         for (int i = 0; i < 36; i++) {
@@ -67,7 +67,7 @@ public class ItemDisplayHolder{
         UUID displayId = UUID.randomUUID();
         
         Inventory enderInv = player.getEnderChest();
-        Inventory displayInv = Bukkit.createInventory(InventoryBlockerHolder.INVENTORY_BLOCKER_HOLDER, enderInv.getSize(), MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
+        Inventory displayInv = Bukkit.createInventory(MenuBlockerHolder.INVENTORY_BLOCKER_HOLDER, enderInv.getSize(), MessageUtil.format(ConfigUtil.langConfig.inventoryTitle));
         
         ItemStack[] enderContents = enderInv.getContents();
         for (int i = 0; i < enderContents.length; i++) {

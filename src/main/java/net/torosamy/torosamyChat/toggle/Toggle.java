@@ -240,7 +240,7 @@ public class Toggle {
         }
         
         if (!player.hasPermission("torosamychat.gradient.tic")) {
-            this.enableSpeechTic = false;
+            this.gradientColorsEnable = false;
         }
         
         if (!player.hasPermission("torosamychat.toggle.tic")) {
