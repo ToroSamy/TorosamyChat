@@ -20,19 +20,18 @@ import org.incendo.cloud.annotations.CommandDescription;
 import org.incendo.cloud.annotations.Permission;
 
 public class PlayerCommands {
-    @Command(value = "chat select <channel>", requiredSender = Player.class)
+    @Command(value = "chat select <channel>")
     @Permission("torosamychat.select")
     @CommandDescription("选择聊天频道")
-    public void selectChannel(CommandSender sender, @Argument("channel") String channelName) {
+    public void selectChannel(Player player, @Argument("channel") String channelName) {
         Channel channel = TorosamyChatAPI.getChannel(channelName);
         if (channel == null) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundChannel));
+            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundChannel));
             return;
         }
-        
-        Player player = (Player) sender;
+
         if (!player.hasPermission(channel.getPermission())) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.noPermissionSelectChannel));
+            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.noPermissionSelectChannel));
             return;
         }
 
@@ -48,11 +47,10 @@ public class PlayerCommands {
     }
 
 
-    @Command(value = "chat mention toggle", requiredSender = Player.class)
+    @Command(value = "chat mention toggle")
     @Permission("torosamychat.toggle.mention")
     @CommandDescription("切换提醒状态")
-    public void toggleMention(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleMention(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleMention()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.ignoreMention));
             return;
@@ -62,11 +60,10 @@ public class PlayerCommands {
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverIgnoreMention));
     }
 
-    @Command(value = "chat silence toggle", requiredSender = Player.class)
+    @Command(value = "chat silence toggle")
     @Permission("torosamychat.toggle.silence")
     @CommandDescription("切换静默状态")
-    public void toggleSilence(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleSilence(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleSilence()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.silence));
             return;
@@ -93,12 +90,10 @@ public class PlayerCommands {
         sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverIgnore.replace("%target%", player.getName())));
     }
 
-    @Command(value = "chat open <uuid>", requiredSender = Player.class)
+    @Command(value = "chat open <uuid>")
     @Permission("torosamychat.open")
     @CommandDescription("打开容器")
-    public void openDisplay(CommandSender sender, @Argument("uuid") String uuid) {
-        Player player = (Player) sender;
-        
+    public void openDisplay(Player player, @Argument("uuid") String uuid) {
         Inventory inventory = ItemDisplayHolder.getInventory(uuid);
 
         if (inventory == null) {
@@ -109,20 +104,18 @@ public class PlayerCommands {
         player.openInventory(inventory);
     }
 
-    @Command(value = "chat color <color>", requiredSender = Player.class)
+    @Command(value = "chat color <color>")
     @Permission("torosamychat.color.select")
     @CommandDescription("选择聊天颜色")
-    public void selectColor(CommandSender sender, @Argument("color") String color) {
-        Player player = (Player) sender;
+    public void selectColor(Player player, @Argument("color") String color) {
         Toggle toggle = TorosamyChatAPI.getToggle(player);
         toggle.setColor(color);
     }
 
-    @Command(value = "chat gradient toggle", requiredSender = Player.class)
+    @Command(value = "chat gradient toggle")
     @Permission("torosamychat.gradient.tic")
     @CommandDescription("切换渐变色状态")
-    public void toggleGradient(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleGradient(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleGradientColors()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.gradientColors));
             return;
@@ -130,11 +123,10 @@ public class PlayerCommands {
 
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverGradientColors));
     }
-    @Command(value = "chat tic toggle", requiredSender = Player.class)
+    @Command(value = "chat tic toggle")
     @Permission("torosamychat.toggle.tic")
     @CommandDescription("切换口癖状态")
-    public void toggleSpeechTic(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleSpeechTic(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleSpeechTic()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.speechTic));
             return;
@@ -143,11 +135,10 @@ public class PlayerCommands {
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverSpeechTic));
     }
     
-    @Command(value = "chat bold toggle", requiredSender = Player.class)
+    @Command(value = "chat bold toggle")
     @Permission("torosamychat.toggle.bold")
     @CommandDescription("切换粗体状态")
-    public void toggleBold(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleBold(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleBold()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.bold));
             return;
@@ -156,11 +147,10 @@ public class PlayerCommands {
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverBold));
     }
 
-    @Command(value = "chat italic toggle", requiredSender = Player.class)
+    @Command(value = "chat italic toggle")
     @Permission("torosamychat.toggle.italic")
     @CommandDescription("切换斜体状态")
-    public void toggleItalic(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleItalic(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleItalic()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.italic));
             return;
@@ -169,11 +159,10 @@ public class PlayerCommands {
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverItalic));
     }
 
-    @Command(value = "chat strikethrough toggle", requiredSender = Player.class)
+    @Command(value = "chat strikethrough toggle")
     @Permission("torosamychat.toggle.strikethrough")
     @CommandDescription("切换删除线状态")
-    public void toggleStrikethrough(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleStrikethrough(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleStrikethrough()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.strikethrough));
             return;
@@ -182,11 +171,10 @@ public class PlayerCommands {
         player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverStrikethrough));
     }
 
-    @Command(value = "chat underline toggle", requiredSender = Player.class)
+    @Command(value = "chat underline toggle")
     @Permission("torosamychat.toggle.underline")
     @CommandDescription("切换下划线状态")
-    public void toggleUnderline(CommandSender sender) {
-        Player player = (Player) sender;
+    public void toggleUnderline(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleUnderline()) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.underline));
             return;
