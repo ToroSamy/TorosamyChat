@@ -6,11 +6,11 @@ import net.md_5.bungee.api.chat.TextComponent;
 import net.md_5.bungee.api.chat.hover.content.Text;
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.format.Channel;
-import net.torosamy.torosamyChat.item.ItemDisplayHolder;
+import net.torosamy.torosamyChat.item.DisplayGUI;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyChat.toggle.Toggle;
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
-import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.incendo.cloud.annotation.specifier.Greedy;
@@ -94,14 +94,14 @@ public class PlayerCommands {
     @Permission("torosamychat.open")
     @CommandDescription("打开容器")
     public void openDisplay(Player player, @Argument("uuid") String uuid) {
-        Inventory inventory = ItemDisplayHolder.getInventory(uuid);
+        DisplayGUI gui = MenuHolder.getMenu(uuid, DisplayGUI.class);
 
-        if (inventory == null) {
+        if (gui == null) {
             player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundInv));
             return;
         }
         
-        player.openInventory(inventory);
+        player.openInventory(gui.getInventory());
     }
 
     @Command(value = "chat color <color>")

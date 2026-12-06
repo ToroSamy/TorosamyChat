@@ -1,13 +1,10 @@
 package net.torosamy.torosamyChat.listeners;
 
 import net.kyori.adventure.text.Component;
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.BaseComponent;
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.format.Channel;
 import net.torosamy.torosamyChat.toggle.Toggle;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
-import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.Sound;

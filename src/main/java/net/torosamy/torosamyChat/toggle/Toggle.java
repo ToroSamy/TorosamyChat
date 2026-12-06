@@ -4,6 +4,7 @@ import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.format.Channel;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
+import org.bukkit.Registry;
 import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -80,7 +81,7 @@ public class Toggle {
         YamlConfiguration config = new YamlConfiguration();
         config.set("speech-tic.enable", enableSpeechTic);
         config.set("speech-tic.suffix", speechTicSuffix);
-        config.set("speech-tic.sound", speechTicSound.toString().replaceAll("\\.","_"));
+        config.set("speech-tic.sound", Registry.SOUNDS.getKey(speechTicSound).getKey());
         config.set("color", color);
         config.set("bold", bold);
         config.set("italic", italic);

@@ -18,19 +18,21 @@ display:
     permission: 'torosamychat.display.item'
     key: "[item]"
     format: "&6[ %item% &6]"
+    auto-cancel-second: 90
   inventory:
     enabled: true
     permission: 'torosamychat.display.inventory'
     key: "[inv]"
     format: "&6[ %player_name%的背包 ]"
+    auto-cancel-second: 90
   enderchest:
     enabled: true
     permission: 'torosamychat.display.enderchest'
     key: "[ender]"
     format: "&6[ %player_name%的末影箱 ]"
+    auto-cancel-second: 90
 speech-tic-suffix: "喵"
 speech-tic-sound: "ENTITY_CAT_AMBIENT"
 speech-tic-sound-volume: 1
 speech-tic-sound-pitch: 1
 speech-tic-distance: 16
-    

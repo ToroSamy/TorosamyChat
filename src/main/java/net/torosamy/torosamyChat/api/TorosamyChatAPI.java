@@ -2,6 +2,7 @@ package net.torosamy.torosamyChat.api;
 
 import net.torosamy.torosamyChat.TorosamyChat;
 import net.torosamy.torosamyChat.format.Channel;
+import net.torosamy.torosamyChat.item.DisplayGUI;
 import net.torosamy.torosamyChat.toggle.Toggle;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
@@ -17,9 +18,9 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class TorosamyChatAPI {
-    private static ConcurrentHashMap<String, Toggle> playerToggles = new ConcurrentHashMap<>();
+    private final static ConcurrentHashMap<String, Toggle> playerToggles = new ConcurrentHashMap<>();
 
-    private static List<Channel> channels = new ArrayList<>();
+    private final static List<Channel> channels = new ArrayList<>();
     
     private static Channel defaultChannel;
 
@@ -173,5 +174,4 @@ public class TorosamyChatAPI {
     public static Channel getDefaultChannel() {
         return defaultChannel;
     }
-
 }

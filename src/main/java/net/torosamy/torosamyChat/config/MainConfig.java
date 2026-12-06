@@ -39,6 +39,7 @@ public class MainConfig implements IConfigManage {
             public String permission;
             public String key;
             public String format;
+            public Integer autoCancelSecond = 90;
         }
     }
     

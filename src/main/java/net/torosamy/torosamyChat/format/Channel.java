@@ -16,17 +16,17 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Channel {
-    private List<String> enableWorld = new ArrayList<>();
+    private final List<String> enableWorld = new ArrayList<>();
     
-    private List<ChannelModule> modules = new ArrayList<>();
+    private final List<ChannelModule> modules = new ArrayList<>();
     
-    private String permission;
+    private final String permission;
     
-    private int priority;
+    private final int priority;
     
-    private String name;
+    private final String name;
     
-    private String whoCanReceive;
+    private final String whoCanReceive;
     
     public Channel(ConfigurationSection yml, String name) {
         this.name = name.replace(".yml","").replace(".yaml","");

@@ -1,10 +1,10 @@
 package net.torosamy.torosamyChat.commands;
 
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
-import net.torosamy.torosamyChat.format.Channel;
-import net.torosamy.torosamyChat.item.ItemDisplayHolder;
+import net.torosamy.torosamyChat.item.DisplayGUI;
 import net.torosamy.torosamyChat.toggle.Toggle;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
+import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
@@ -64,6 +64,6 @@ public class AdminCommands {
     @Permission("torosamychat.admin.clear")
     @CommandDescription("清除所有容器")
     public void clear(CommandSender sender) {
-        ItemDisplayHolder.clearInventories();
+        MenuHolder.clearMenus(DisplayGUI.class);
     }
 }
