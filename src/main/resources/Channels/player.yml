@@ -5,7 +5,7 @@ setting:
   # All World Channel
   who-can-receive: All
   # when who-can-receive: World
-  enable-world: []
+  enabled-world: []
 module:
   world:
     text: '&6[%multiverse-core_alias%&6]'

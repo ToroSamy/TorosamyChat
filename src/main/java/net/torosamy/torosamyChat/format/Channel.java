@@ -1,21 +1,22 @@
 package net.torosamy.torosamyChat.format;
 
 import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.ComponentBuilder;
 import net.md_5.bungee.api.chat.*;
 
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
-import net.torosamy.torosamyChat.utils.ColorUtil;
-import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 public class Channel {
+    public static final Channel DefaultChannel = new Channel();
+
     private final List<String> enableWorld = new ArrayList<>();
     
     private final List<ChannelModule> modules = new ArrayList<>();
@@ -27,6 +28,14 @@ public class Channel {
     private final String name;
     
     private final String whoCanReceive;
+
+    private Channel() {
+        modules.add(ChannelModule.DefaultModule);
+        permission = "anyone";
+        priority = 114514;
+        name = UUID.randomUUID().toString();
+        whoCanReceive = "All";
+    }
     
     public Channel(ConfigurationSection yml, String name) {
         this.name = name.replace(".yml","").replace(".yaml","");
@@ -97,9 +106,11 @@ public class Channel {
         return new ArrayList<>(Bukkit.getOnlinePlayers());
     }
 
-    
-    public String getPermission() {
-        return permission;
+    public boolean hasPermission(Player player) {
+        if ("anyone".equals(permission)) {
+            return true;
+        }
+        return player.hasPermission(permission);
     }
 
     public int getPriority() {
@@ -110,4 +121,11 @@ public class Channel {
         return name;
     }
 
+    public @NonNull Channel priority(@NonNull Channel channel) {
+        if (channel.priority < this.priority) {
+            return channel;
+        }
+
+        return this;
+    }
 }

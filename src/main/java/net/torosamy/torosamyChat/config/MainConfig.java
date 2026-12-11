@@ -5,7 +5,6 @@ import net.torosamy.torosamyCore.config.IConfigManage;
 public class MainConfig implements IConfigManage {
     public ChatFormat chatFormat = new ChatFormat();
     public class ChatFormat implements IConfigManage {
-        public String defaultChannel;
         public String defaultColor;
         public String useColorPermission;
     }

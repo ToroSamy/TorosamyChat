@@ -16,8 +16,8 @@ public class ConfigUtil {
     public static LangConfig langConfig = new LangConfig();
     
     public static void initConfig() {
-        configs.add(new Config(mainConfig, new ConfigFile(TorosamyChat.instance, "config.yml")));    
-        configs.add(new Config(langConfig, new ConfigFile(TorosamyChat.instance, "lang.yml")));    
+        configs.add(new Config(mainConfig, new ConfigFile(TorosamyChat.getInstance(), "config.yml")));
+        configs.add(new Config(langConfig, new ConfigFile(TorosamyChat.getInstance(), "lang.yml")));
     }
 
     public static void reloadConfig() {

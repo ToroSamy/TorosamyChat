@@ -18,13 +18,4 @@ public class UpdateListener implements Listener {
         
         TorosamyChatAPI.putToggle(player.getName());
     }
-    
-//    @EventHandler
-//    public void onLeave(PlayerQuitEvent event) {
-//        Toggle.removeToggle(e.getPlayer().getName());
-//        Player player = event.getPlayer();
-//        MenuHolder.removeMenu(DisplayInventoryGUI.getMenuName(player));
-//        MenuHolder.removeMenu(DisplayEnderChestGUI.getMenuName(player));
-//        MenuHolder.removeMenu(DisplayItemGUI.getMenuName(player));
-//    }
 }

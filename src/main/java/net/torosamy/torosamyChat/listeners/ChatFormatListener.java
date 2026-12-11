@@ -17,7 +17,7 @@ import org.bukkit.event.player.AsyncPlayerChatEvent;
 import java.util.List;
 
 public class ChatFormatListener implements Listener {
-    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = true)
     public void onChat(AsyncPlayerChatEvent event) {
         if (event.isCancelled()) {
             return;
@@ -33,7 +33,7 @@ public class ChatFormatListener implements Listener {
 
         if (toggle.isMuted()) {
             event.setCancelled(true);
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.muteWarning));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.muteWarning));
             return;
         }
         

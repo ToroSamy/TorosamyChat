@@ -1,7 +1,7 @@
 package net.torosamy.torosamyChat.utils;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.torosamy.torosamyChat.toggle.Toggle;
-import org.bukkit.ChatColor;
 
 public class ColorUtil {
     public static String getColor(Toggle toggle) {
@@ -25,9 +25,14 @@ public class ColorUtil {
         }
         return stringBuilder.toString();
     }
+
     public static String removeColor(String originalMessage) {
-        String cleanedMessage = ChatColor.translateAlternateColorCodes('&', originalMessage);
-        
-        return ChatColor.stripColor(cleanedMessage);
+        if (originalMessage == null || originalMessage.isEmpty()) {
+            return "";
+        }
+
+        String noLegacyColors = originalMessage.replaceAll("(?i)&[0-9a-fk-or]", "");
+
+        return MiniMessage.miniMessage().stripTags(noLegacyColors);
     }
 }

@@ -42,10 +42,9 @@ public class MentionUtil {
                 continue;
             }
             
-            newMessage = newMessage.replaceAll(
-                    ConfigUtil.mainConfig.mention.player.target + target.getName(),
-                    "&r"+format + color
-            ).replace("%target%", target.getName());
+            newMessage = newMessage
+                    .replace(ConfigUtil.mainConfig.mention.player.target + target.getName(), "&r"+format + color)
+                    .replace("%target%", target.getName());
 
             mentionPlayer(sender, target);
         }
@@ -82,9 +81,7 @@ public class MentionUtil {
         
         String format = ConfigUtil.mainConfig.mention.everyone.format;
 
-        return message.replaceAll(
-                Pattern.quote(ConfigUtil.mainConfig.mention.everyone.target),
-                "&r"+format + color);
+        return message.replace(ConfigUtil.mainConfig.mention.everyone.target, "&r"+format + color);
     }
 
 
@@ -92,10 +89,10 @@ public class MentionUtil {
     private static void mentionPlayer(Player sender, Player player) {
         player.playSound(player.getLocation(),Sound.ENTITY_PLAYER_LEVELUP,1,1);
 
-        player.sendTitle(
-                MessageUtil.format(sender, ConfigUtil.langConfig.mentionBigTitle), 
-                MessageUtil.format(sender, ConfigUtil.langConfig.mentionSmallTitle)
-        );
+        player.showTitle(MessageUtil.title(
+                MessageUtil.component(sender, ConfigUtil.langConfig.mentionBigTitle),
+                MessageUtil.component(sender, ConfigUtil.langConfig.mentionSmallTitle)
+        ));
     }
 
     private static List<Player> getMentionTargets(String message) {

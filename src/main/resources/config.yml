@@ -1,5 +1,4 @@
 chat-format:
-  default-channel: 'player' 
   default-color: "&f"
   use-color-permission: "torosamychat.color.use"
 mention:

@@ -11,8 +11,10 @@ import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.jspecify.annotations.NonNull;
 
 import java.util.UUID;
 
@@ -25,17 +27,13 @@ public class DisplayInventoryGUI extends DisplayGUI {
             return null;
         }
 
-        Component hover = MessageUtil.component(player, ConfigUtil.langConfig.clickToLook);
-
         DisplayInventoryGUI gui = new DisplayInventoryGUI(player);
 
         String command = "/chat open " + gui.menuName;
 
         String updatedMessage = ConfigUtil.mainConfig.display.inventory.format;
 
-        return MessageUtil.deserialize(player, updatedMessage)
-                .hoverEvent(HoverEvent.showText(hover))
-                .clickEvent(ClickEvent.runCommand(command));
+        return MessageUtil.component(player, updatedMessage, ConfigUtil.langConfig.clickToLook, command);
     }
 
     private DisplayInventoryGUI(Player player) {
@@ -60,14 +58,19 @@ public class DisplayInventoryGUI extends DisplayGUI {
 
         register(false);
 
-        Bukkit.getScheduler().runTaskLater(TorosamyChat.instance,
+        Bukkit.getScheduler().runTaskLater(TorosamyChat.getInstance(),
                 ()-> MenuHolder.removeMenu(this.getMenuName()),
                 ConfigUtil.mainConfig.display.inventory.autoCancelSecond * 20L
         );
     }
 
     @Override
-    protected void handleClick(InventoryClickEvent event, Player player) {
+    protected void handleClick(@NonNull InventoryClickEvent event, @NonNull Player player) {
+        return;
+    }
+
+    @Override
+    protected void handleCloseGUI(@NonNull InventoryCloseEvent event, @NonNull Player player) {
         return;
     }
 }

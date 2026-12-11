@@ -9,12 +9,13 @@ import org.bukkit.Sound;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.NonNull;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class Toggle {
-    private String channelName = ConfigUtil.mainConfig.chatFormat.defaultChannel;
+    private @NonNull String channelName = Channel.DefaultChannel.getName();
 
     private String color = ConfigUtil.mainConfig.chatFormat.defaultColor;
     
@@ -46,8 +47,8 @@ public class Toggle {
     
     public Toggle() {}
     
-    public Toggle(ConfigurationSection config) {
-        channelName = config.getString("channelName", ConfigUtil.mainConfig.chatFormat.defaultChannel);
+    public Toggle(@NonNull ConfigurationSection config, @NonNull String name) {
+        channelName = name;
         color = config.getString("color",ConfigUtil.mainConfig.chatFormat.defaultColor);
         bold = config.getBoolean("bold", false);
         italic = config.getBoolean("italic", false);
@@ -68,7 +69,7 @@ public class Toggle {
         gradientColorsEnable = config.getBoolean("gradient-colors-enable", false);
     }
 
-    
+
     public String getGradientColors() {
         if (gradientColors.isEmpty()) {
             return "";
@@ -159,7 +160,7 @@ public class Toggle {
     public Channel getPlayerChannel(Player player) {
         Channel channel = TorosamyChatAPI.getChannel(channelName);
 
-        if (channel != null && player.hasPermission(channel.getPermission())) {
+        if (channel != null && channel.hasPermission(player)) {
             return channel;
         }
 
@@ -215,7 +216,7 @@ public class Toggle {
         return color;
     }
 
-    public String getChannelName() {
+    public @NonNull String getChannelName() {
         return channelName;
     }
 

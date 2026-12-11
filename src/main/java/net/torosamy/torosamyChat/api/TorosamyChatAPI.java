@@ -2,29 +2,26 @@ package net.torosamy.torosamyChat.api;
 
 import net.torosamy.torosamyChat.TorosamyChat;
 import net.torosamy.torosamyChat.format.Channel;
-import net.torosamy.torosamyChat.item.DisplayGUI;
 import net.torosamy.torosamyChat.toggle.Toggle;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.api.TorosamyCoreAPI;
-import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public class TorosamyChatAPI {
     private final static ConcurrentHashMap<String, Toggle> playerToggles = new ConcurrentHashMap<>();
 
     private final static List<Channel> channels = new ArrayList<>();
-    
-    private static Channel defaultChannel;
 
-    public static Toggle getToggle(Player player) {
+    public static @NonNull Toggle getToggle(Player player) {
         Toggle toggle = playerToggles.computeIfAbsent(player.getName(), name -> new Toggle());
         
         toggle.update(player);
@@ -49,8 +46,8 @@ public class TorosamyChatAPI {
     
     
     public static boolean canReceiverMessage(String senderName, String receiverName) {
-        Toggle senderToggle = playerToggles.get(senderName);
-        Toggle receiverToggle = playerToggles.get(receiverName);
+        Toggle senderToggle = playerToggles.computeIfAbsent(senderName, it->new Toggle());
+        Toggle receiverToggle = playerToggles.computeIfAbsent(receiverName, it->new Toggle());
 
 
         if (senderToggle.isSilence() || receiverToggle.isSilence()) {
@@ -60,35 +57,28 @@ public class TorosamyChatAPI {
         if (senderToggle.ignored(receiverName)) {
             return false;
         }
-        
 
-        if (receiverToggle.ignored(senderName)) {
-            return false;
-        }
-
-
-        return true;
+        return !receiverToggle.ignored(senderName);
     }
 
 
     public static void reloadToggles() {
         playerToggles.clear();
-        TorosamyCoreAPI.getConfigs(TorosamyChat.instance, List.of("Toggle")).forEach((playerName, config)-> {
-            Toggle toggle = new Toggle(config);
+        TorosamyCoreAPI.getConfigs(TorosamyChat.getInstance(), List.of("Toggle")).forEach((playerName, config)-> {
+            Toggle toggle = new Toggle(config, config.getString("channelName", Channel.DefaultChannel.getName()));
             playerToggles.put(playerName, toggle);
         });
     }
 
     public static void saveToggles() {
-        File toggleFolder = new File(TorosamyChat.instance.getDataFolder(), "Toggle");
+        File toggleFolder = new File(TorosamyChat.getInstance().getDataFolder(), "Toggle");
 
-        if (!toggleFolder.exists()) {
-            toggleFolder.mkdirs();
+        if (!toggleFolder.exists() && !toggleFolder.mkdirs()) {
+            return;
         }
 
         playerToggles.forEach((playerName, toggle) -> {
-            String fileName = playerName + ".yml";
-            File file = new File(toggleFolder, fileName);
+            File file = new File(toggleFolder, playerName + ".yml");
             YamlConfiguration config = toggle.getConfig();
             try {
                 config.save(file);
@@ -106,47 +96,25 @@ public class TorosamyChatAPI {
     }
 
 
-
-
-    
     public static void reloadChannels() {
         channels.clear();
 
-        Map<String, ConfigurationSection> configs = TorosamyCoreAPI.getConfigs(TorosamyChat.instance, List.of("Channels"));
-
-        if (configs.isEmpty()) {
-            TorosamyChat.instance.saveResource("Channels" + File.separator + "player.yml", false);
-            TorosamyChat.instance.saveResource("Channels" + File.separator + "admin.yml", false);
-            configs.putAll(TorosamyCoreAPI.getConfigs(TorosamyChat.instance, List.of("Channels")));
-        }
-        
-//        if (TorosamyChat.marryPluginEnabled) {
-//            for (Marry marry : MarryAPI.getMarries()) {
-//                ConfigurationSection section = marry.getChannelConfig();
-//                if (section == null) {
-//                    continue;
-//                }
-//                yamls.put(marry.getUuid(), section);
-//            }
-//        }
-
-        configs.entrySet().stream().filter(pair->
-                pair.getValue().getBoolean("setting.enabled", false)
-        ).forEach(pair-> {
-            Channel channel = new Channel(pair.getValue(), pair.getKey());
-            if (channel.getName().equals(ConfigUtil.mainConfig.chatFormat.defaultChannel)) {
-                defaultChannel = channel;
+        TorosamyCoreAPI.getConfigs(TorosamyChat.getInstance(), List.of("Channels")).forEach((name, config) -> {
+            if (!config.getBoolean("setting.enabled", true)) {
+                return;
             }
+
+            Channel channel = new Channel(config, name);
             channels.add(channel);
         });
     }
 
 
-    public static Channel getChannel(Player player) {
-        Channel channel = getDefaultChannel();
+    public static @NonNull Channel getChannel(Player player) {
+        Channel channel = Channel.DefaultChannel;
 
         for (Channel it : channels) {
-            if (!player.hasPermission(it.getPermission())) {
+            if (!it.hasPermission(player)) {
                 continue;
             }
 
@@ -159,19 +127,14 @@ public class TorosamyChatAPI {
     }
 
 
-    public static Channel getChannel(String channelName) {
+    public static @Nullable Channel getChannel(@NonNull String channelName) {
         for (Channel it : channels) {
             if (it.getName().equals(channelName)) return it;
         }
         return null;
     }
 
-
-    public static List<Channel> getChannels() {
-        return channels;
-    }
-
-    public static Channel getDefaultChannel() {
-        return defaultChannel;
+    public static List<String> getChannelNames() {
+        return channels.stream().map(Channel::getName).toList();
     }
 }

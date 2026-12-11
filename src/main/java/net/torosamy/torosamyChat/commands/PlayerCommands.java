@@ -1,9 +1,8 @@
 package net.torosamy.torosamyChat.commands;
 
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.HoverEvent;
-import net.md_5.bungee.api.chat.TextComponent;
-import net.md_5.bungee.api.chat.hover.content.Text;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.event.HoverEvent;
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.format.Channel;
 import net.torosamy.torosamyChat.item.DisplayGUI;
@@ -11,39 +10,49 @@ import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyChat.toggle.Toggle;
 import net.torosamy.torosamyCore.menu.MenuHolder;
 import net.torosamy.torosamyCore.utils.MessageUtil;
+import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
-import org.bukkit.inventory.Inventory;
 import org.incendo.cloud.annotation.specifier.Greedy;
 import org.incendo.cloud.annotations.Argument;
 import org.incendo.cloud.annotations.Command;
 import org.incendo.cloud.annotations.CommandDescription;
 import org.incendo.cloud.annotations.Permission;
+import org.incendo.cloud.annotations.suggestion.Suggestions;
+import org.incendo.cloud.context.CommandContext;
+import org.incendo.cloud.context.CommandInput;
+
+import java.util.List;
 
 public class PlayerCommands {
     @Command(value = "chat select <channel>")
     @Permission("torosamychat.select")
     @CommandDescription("选择聊天频道")
-    public void selectChannel(Player player, @Argument("channel") String channelName) {
+    public void selectChannel(Player player, @Argument(value = "channel",suggestions = "channel") String channelName) {
         Channel channel = TorosamyChatAPI.getChannel(channelName);
         if (channel == null) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundChannel));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.notFoundChannel));
             return;
         }
 
-        if (!player.hasPermission(channel.getPermission())) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.noPermissionSelectChannel));
+        if (!channel.hasPermission(player)) {
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.noPermissionSelectChannel));
             return;
         }
 
         Toggle toggle = TorosamyChatAPI.getToggle(player);
-        String oldChannelName = TorosamyChatAPI.getChannel(toggle.getChannelName()).getName();
+
+        Channel oldChannel = TorosamyChatAPI.getChannel(toggle.getChannelName());
+        if (oldChannel == null) {
+            oldChannel = Channel.DefaultChannel;
+        }
+
         toggle.setChannelName(channelName);
-        player.sendMessage(
-                MessageUtil.format(ConfigUtil.langConfig.selectChannelSuccessfully
-                    .replace("%old_channel%", oldChannelName)
-                    .replace("%new_channel%", channelName)
-                )
-        );
+
+        String message = ConfigUtil.langConfig.selectChannelSuccessfully
+                .replace("%old_channel%", oldChannel.getName())
+                .replace("%new_channel%", channelName);
+
+        player.sendMessage(MessageUtil.component(message));
     }
 
 
@@ -52,12 +61,12 @@ public class PlayerCommands {
     @CommandDescription("切换提醒状态")
     public void toggleMention(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleMention()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.ignoreMention));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.ignoreMention));
             return;
         }
 
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverIgnoreMention));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverIgnoreMention));
     }
 
     @Command(value = "chat silence toggle")
@@ -65,11 +74,11 @@ public class PlayerCommands {
     @CommandDescription("切换静默状态")
     public void toggleSilence(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleSilence()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.silence));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.silence));
             return;
         }
-//        player.addPotionEffect(new PotionEffect(PotionEffectType.WITHER, 200, 1));
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverSilence));
+
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverSilence));
     }
 
     @Command(value = "chat ignore <player>")
@@ -77,17 +86,17 @@ public class PlayerCommands {
     @CommandDescription("拉黑玩家")
     public void ignorePlayer(Player sender, @Argument("player") Player player) {
         if (sender.getName().equals(player.getName())) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.interactionSelfError));
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.interactionSelfError));
             return;
         }
         
 
         if (TorosamyChatAPI.getToggle(sender).toggleIgnorePlayer(player.getName())) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.ignore).replace("%target%", player.getName()));
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.ignore.replace("%target%", player.getName())));
             return;
         }
 
-        sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverIgnore.replace("%target%", player.getName())));
+        sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverIgnore.replace("%target%", player.getName())));
     }
 
     @Command(value = "chat open <uuid>")
@@ -97,7 +106,7 @@ public class PlayerCommands {
         DisplayGUI gui = MenuHolder.getMenu(uuid, DisplayGUI.class);
 
         if (gui == null) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.notFoundInv));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.notFoundInv));
             return;
         }
         
@@ -117,22 +126,22 @@ public class PlayerCommands {
     @CommandDescription("切换渐变色状态")
     public void toggleGradient(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleGradientColors()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.gradientColors));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.gradientColors));
             return;
         }
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverGradientColors));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverGradientColors));
     }
     @Command(value = "chat tic toggle")
     @Permission("torosamychat.toggle.tic")
     @CommandDescription("切换口癖状态")
     public void toggleSpeechTic(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleSpeechTic()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.speechTic));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.speechTic));
             return;
         }
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverSpeechTic));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverSpeechTic));
     }
     
     @Command(value = "chat bold toggle")
@@ -140,11 +149,11 @@ public class PlayerCommands {
     @CommandDescription("切换粗体状态")
     public void toggleBold(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleBold()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.bold));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.bold));
             return;
         }
         
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverBold));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverBold));
     }
 
     @Command(value = "chat italic toggle")
@@ -152,11 +161,11 @@ public class PlayerCommands {
     @CommandDescription("切换斜体状态")
     public void toggleItalic(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleItalic()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.italic));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.italic));
             return;
         }
         
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverItalic));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverItalic));
     }
 
     @Command(value = "chat strikethrough toggle")
@@ -164,11 +173,11 @@ public class PlayerCommands {
     @CommandDescription("切换删除线状态")
     public void toggleStrikethrough(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleStrikethrough()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.strikethrough));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.strikethrough));
             return;
         }
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverStrikethrough));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverStrikethrough));
     }
 
     @Command(value = "chat underline toggle")
@@ -176,11 +185,11 @@ public class PlayerCommands {
     @CommandDescription("切换下划线状态")
     public void toggleUnderline(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleUnderline()) {
-            player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.underline));
+            player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.underline));
             return;
         }
 
-        player.sendMessage(MessageUtil.format(ConfigUtil.langConfig.neverUnderline));
+        player.sendMessage(MessageUtil.component(ConfigUtil.langConfig.neverUnderline));
     }
 
     @Command(value = "msg|tell <player> <message>")
@@ -188,65 +197,58 @@ public class PlayerCommands {
     @CommandDescription("私聊某位玩家")
     public void tellPlayer(Player sender, @Argument("player") Player target,@Greedy @Argument("message") String message) {
         if (sender.getName().equals(target.getName())) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.interactionSelfError));
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.interactionSelfError));
             return;
         }
         
         if (TorosamyChatAPI.getToggle(target).isSilence()) {
-            sender.sendMessage(MessageUtil.format(target, ConfigUtil.langConfig.receiverInSilence));
+            sender.sendMessage(MessageUtil.component(target, ConfigUtil.langConfig.receiverInSilence));
             return;
         }
 
-        Player player = (Player) sender;
-        
+
         if (TorosamyChatAPI.getToggle(sender).isSilence()) {
-            player.sendMessage(MessageUtil.format(player, ConfigUtil.langConfig.senderInSilence));
+            sender.sendMessage(MessageUtil.component(sender, ConfigUtil.langConfig.senderInSilence));
             return;
         }
         
-        if (!TorosamyChatAPI.canReceiverMessage(player.getName(), target.getName())) {
-            player.sendMessage(MessageUtil.format(target, ConfigUtil.langConfig.isIgnore));
+        if (!TorosamyChatAPI.canReceiverMessage(sender.getName(), target.getName())) {
+            sender.sendMessage(MessageUtil.component(target, ConfigUtil.langConfig.isIgnore));
             return;
         }
         
         if (!target.isOnline()) {
-            sender.sendMessage(MessageUtil.format(ConfigUtil.langConfig.playerNotFound));
+            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
             return;
         }
 
-        TextComponent senderMessage = new TextComponent(MessageUtil.format(ConfigUtil.langConfig.tellSender
-                .replaceAll("%sender_name%", sender.getName())
-                .replaceAll("%receiver_name%", target.getName())
-                .replaceAll("%message%", message)
-        ));
-        
-        senderMessage.setHoverEvent(new HoverEvent(
-                HoverEvent.Action.SHOW_TEXT, 
-                new Text(MessageUtil.format(ConfigUtil.langConfig.tellSenderHover))
-        ));
-        
-        senderMessage.setClickEvent(new ClickEvent(
-                ClickEvent.Action.SUGGEST_COMMAND, 
-                "/tell " + target.getName() + " "
-        ));
-        sender.sendMessage(senderMessage);
+        String senderMessage = ConfigUtil.langConfig.tellSender
+                .replace("%sender_name%", sender.getName())
+                .replace("%receiver_name%", target.getName())
+                .replace("%message%", message);
+
+        Component senderComponent = MessageUtil.component(senderMessage)
+                .hoverEvent(HoverEvent.showText(MessageUtil.component(ConfigUtil.langConfig.tellSenderHover)))
+                .clickEvent(ClickEvent.suggestCommand("/tell " + target.getName() + " "));
+
+        sender.sendMessage(senderComponent);
 
 
-        TextComponent receiverMessage = new TextComponent(MessageUtil.format(ConfigUtil.langConfig.tellReceiver
-                .replaceAll("%sender_name%", sender.getName())
-                .replaceAll("%receiver_name%", target.getName())
-                .replaceAll("%message%", message)
-        ));
+        String receiverMessage = ConfigUtil.langConfig.tellReceiver
+                .replace("%sender_name%", sender.getName())
+                .replace("%receiver_name%", target.getName())
+                .replace("%message%", message);
 
-        receiverMessage.setHoverEvent(new HoverEvent(
-                HoverEvent.Action.SHOW_TEXT,
-                new Text(MessageUtil.format(ConfigUtil.langConfig.tellReceiverHover))
-        ));
+        Component receiverComponent = MessageUtil.component(receiverMessage)
+                .hoverEvent(HoverEvent.showText(MessageUtil.component(ConfigUtil.langConfig.tellReceiverHover)))
+                .clickEvent(ClickEvent.suggestCommand("/tell " + sender.getName() + " "));
 
-        receiverMessage.setClickEvent(new ClickEvent(
-                ClickEvent.Action.SUGGEST_COMMAND,
-                "/tell " + sender.getName() + " "
-        ));
-        target.sendMessage(receiverMessage);
+        target.sendMessage(receiverComponent);
+    }
+
+
+    @Suggestions("channel")
+    public List<String> suggest(CommandContext<CommandSender> context, CommandInput input) {
+        return TorosamyChatAPI.getChannelNames();
     }
 }

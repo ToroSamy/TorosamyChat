@@ -5,7 +5,7 @@ setting:
   # All World Channel
   who-can-receive: All
   # when who-can-receive: World
-  enable-world: []
+  enabled-world: []
 module:
   player:
     text: '&b[游戏][龙猫]: '

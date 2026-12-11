@@ -6,7 +6,7 @@ import net.torosamy.torosamyChat.listeners.UpdateListener;
 
 public class ListenerUtil {
     public static void registerListener() {
-        TorosamyChat.instance.getServer().getPluginManager().registerEvents(new ChatFormatListener(), TorosamyChat.instance);
-        TorosamyChat.instance.getServer().getPluginManager().registerEvents(new UpdateListener(), TorosamyChat.instance);
+        TorosamyChat.getInstance().getServer().getPluginManager().registerEvents(new ChatFormatListener(), TorosamyChat.getInstance());
+        TorosamyChat.getInstance().getServer().getPluginManager().registerEvents(new UpdateListener(), TorosamyChat.getInstance());
     }
 }

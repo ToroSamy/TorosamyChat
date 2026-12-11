@@ -5,12 +5,17 @@
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>net.torosamy</groupId>
-        <artifactId>torosamy-minecraft-plugin</artifactId>
+        <artifactId>torosamy-maven-parent</artifactId>
         <version>1.0-SNAPSHOT</version>
+        <relativePath>../torosamy-maven-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>TorosamyChat</artifactId>
-    <version>${TorosamyChat.version}</version>
+    <version>${revision}</version>
+
+    <properties>
+        <revision>${TorosamyChat.version}</revision>
+    </properties>
 
     
     <dependencies>
@@ -21,6 +26,10 @@
         <dependency>
             <groupId>net.torosamy</groupId>
             <artifactId>TorosamyCore</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>me.clip</groupId>
+            <artifactId>placeholderapi</artifactId>
         </dependency>
     </dependencies>
 

@@ -7,7 +7,7 @@ import net.torosamy.torosamyCore.commands.CommandManager;
 
 
 public class CommandUtil {
-    private static final CommandManager commandManager = new CommandManager(TorosamyChat.instance);
+    private static final CommandManager commandManager = new CommandManager(TorosamyChat.getInstance());
 
     public static final AdminCommands ADMIN_COMMANDS = new AdminCommands();
     public static final PlayerCommands PLAYER_COMMANDS = new PlayerCommands();

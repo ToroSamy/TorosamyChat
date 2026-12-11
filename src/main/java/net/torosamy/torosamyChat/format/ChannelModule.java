@@ -1,9 +1,11 @@
 package net.torosamy.torosamyChat.format;
 
+import me.clip.placeholderapi.PlaceholderAPI;
 import net.kyori.adventure.text.Component;
 
 import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.item.DisplayEnderChestGUI;
 import net.torosamy.torosamyChat.item.DisplayInventoryGUI;
@@ -23,6 +25,8 @@ import java.util.List;
 import java.util.regex.Matcher;
 
 public class ChannelModule {
+    public static final ChannelModule DefaultModule = new ChannelModule();
+
     private final String name;
     
     private final String text;
@@ -32,7 +36,14 @@ public class ChannelModule {
     private final String command;
     
     private final List<String> hover = new ArrayList<>();
-    
+
+    private ChannelModule() {
+        this.name = "player";
+        this.text = "&f%player_name%";
+        this.permission = "anyone";
+        this.command = "";
+    }
+
     public ChannelModule(ConfigurationSection yml, String name) {
         this.name = name;
         this.text = yml.getString("text", "");
@@ -66,7 +77,7 @@ public class ChannelModule {
             originalMessage += toggle.getSpeechTicSuffix();
         }
 
-        Component textComponent = MessageUtil.component(player, text.replaceAll("%message%", Matcher.quoteReplacement(originalMessage)));
+        Component textComponent = MessageUtil.component(player, text.replace("%message%", Matcher.quoteReplacement(originalMessage)));
         
         
         if (!hover.isEmpty()) {
@@ -76,9 +87,8 @@ public class ChannelModule {
         }
         
         if (!command.isEmpty()) {
-            textComponent = textComponent.clickEvent(ClickEvent.suggestCommand(
-                    MessageUtil.format(player, command)
-            ));
+            textComponent = textComponent
+                    .clickEvent(ClickEvent.suggestCommand(PlaceholderAPI.setPlaceholders(player, command)));
         }
 
         return textComponent;
