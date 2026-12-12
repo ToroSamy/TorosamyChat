@@ -39,7 +39,7 @@ public class ChannelModule {
 
     private ChannelModule() {
         this.name = "player";
-        this.text = "&f%player_name%";
+        this.text = "&f%player_name%: %message%";
         this.permission = "anyone";
         this.command = "";
     }

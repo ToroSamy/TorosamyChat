@@ -21,11 +21,11 @@
 | 项目 | 要求 |
 | --- | --- |
 | 服务端 | Paper（使用 paper-api 编译） |
-| 前置插件 | TorosamyCore（必需）；PlaceholderAPI（可选，用于频道模板中的 `%变量%`） |
+| 前置插件 | TorosamyCore、PlaceholderAPI（均为必需；频道模板与点击命令中的 `%变量%` 由 PlaceholderAPI 解析） |
 
 ## 安装
 
-1. 将 TorosamyCore 放入 `plugins/` 并启动一次服务端。
+1. 将 TorosamyCore 与 PlaceholderAPI 放入 `plugins/` 并启动一次服务端。
 2. 将 `TorosamyChat.jar` 放入 `plugins/`。
 3. 启动服务端，插件会在 `plugins/TorosamyChat/` 生成 `config.yml`、`lang.yml`，以及首次运行时的 `Channels/player.yml`、`Channels/admin.yml`。
 4. 按需修改频道模板与配置，执行 `/chat reload` 生效。
@@ -47,7 +47,7 @@
 | `/chat strikethrough toggle` | 开关删除线 | `torosamychat.toggle.strikethrough` |
 | `/msg <玩家> <消息>`、`/tell <玩家> <消息>` | 私聊指定玩家 | `torosamychat.tell` |
 | `/chat open <uuid>` | 打开展示界面（聊天中的点击链接调用） | `torosamychat.open` |
-| `/chat reload` | 重载配置、频道与玩家设置 | `torosamychat.admin.reload` |
+| `/chat reload [toggle]` | 重载配置与频道；带 `toggle` 时同时重载玩家设置 | `torosamychat.admin.reload` |
 | `/chat channel` | 查看每个频道的在线玩家 | `torosamychat.admin.channel` |
 | `/chat mute <玩家>` | 切换玩家禁言状态 | `torosamychat.admin.mute` |
 | `/chat save` | 立即保存玩家设置 | `torosamychat.admin.save` |
@@ -157,7 +157,7 @@ module:
 展示界面会在 `auto-cancel-second` 秒后失效，重新发送一次关键词即可。
 
 **Q：频道模板里的 `%vault_prefix%` 等显示为空？**
-这些是 PlaceholderAPI 变量，需要安装 PlaceholderAPI 与对应扩展后才会被解析。
+这些是 PlaceholderAPI 变量，需要安装 PlaceholderAPI 与对应扩展后才会被解析；频道点击命令（`command` 字段）同样会经过 PlaceholderAPI 处理。
 
 **Q：`/chat gradient toggle` 开了却没有渐变？**
 渐变颜色来自玩家配置中的 `gradient-colors` 颜色列表，默认是空的，需要先在 `Toggle/<玩家名>.yml` 中填入颜色列表再开启开关。
