@@ -218,7 +218,7 @@ public class PlayerCommands {
         }
         
         if (!target.isOnline()) {
-            sender.sendMessage(MessageUtil.component(ConfigUtil.langConfig.playerNotFound));
+            sender.sendMessage(MessageUtil.component(MessageUtil.playerNotFound()));
             return;
         }
 

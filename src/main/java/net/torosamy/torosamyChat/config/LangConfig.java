@@ -29,7 +29,6 @@ public class LangConfig implements IConfigManage {
     public String neverUnderline;
     public String tellSender;
     public String tellReceiver;
-    public String playerNotFound;
     public String tellSenderHover;
     public String tellReceiverHover;
     public String interactionSelfError;
