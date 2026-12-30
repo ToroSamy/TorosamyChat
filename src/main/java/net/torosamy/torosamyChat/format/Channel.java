@@ -13,6 +13,7 @@ import org.jspecify.annotations.NonNull;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 public class Channel {
     public static final Channel DefaultChannel = new Channel();
@@ -73,34 +74,21 @@ public class Channel {
 
         return MessageUtil.component(components);
     }
-    private List<Player> getPlayersInSameChannel() {
-        List<Player> players = new ArrayList<>();
-        for (Player player : Bukkit.getOnlinePlayers()) {
-            if (TorosamyChatAPI.getToggle(player).getChannelName().equals(name)) {
-                players.add(player);
-            }
-        }
-        return players;
-    }
-    private List<Player> getPlayersInEnabledWorld() {
-        List<Player> players = new ArrayList<>();
 
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (!enableWorld.contains(onlinePlayer.getWorld().getName())) {
-                continue;
-            }
-            
-            players.add(onlinePlayer);
-        }
-        return players;
-    }
+
     public List<Player> getReceiverList() {
         if ("World".equals(whoCanReceive)) {
-            return getPlayersInEnabledWorld();
+            return Bukkit.getOnlinePlayers()
+                    .stream()
+                    .filter(it -> enableWorld.contains(it.getWorld().getName()))
+                    .collect(Collectors.toList());
         }
 
         if ("Channel".equals(whoCanReceive)) {
-            return getPlayersInSameChannel();
+            return Bukkit.getOnlinePlayers()
+                    .stream()
+                    .filter(it->TorosamyChatAPI.getToggle(it).getChannelName().equals(name))
+                    .collect(Collectors.toList());
         }
 
         return new ArrayList<>(Bukkit.getOnlinePlayers());
@@ -119,13 +107,5 @@ public class Channel {
 
     public String getName() {
         return name;
-    }
-
-    public @NonNull Channel priority(@NonNull Channel channel) {
-        if (channel.priority < this.priority) {
-            return channel;
-        }
-
-        return this;
     }
 }

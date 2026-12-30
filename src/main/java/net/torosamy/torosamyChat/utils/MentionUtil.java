@@ -10,6 +10,7 @@ import org.bukkit.entity.Player;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public class MentionUtil {
 
@@ -96,13 +97,9 @@ public class MentionUtil {
     }
 
     private static List<Player> getMentionTargets(String message) {
-        List<Player> result = new ArrayList<>();
-        for (Player onlinePlayer : Bukkit.getOnlinePlayers()) {
-            if (!message.contains(ConfigUtil.mainConfig.mention.player.target + onlinePlayer.getName())) {
-                continue;
-            }
-            result.add(onlinePlayer);
-        }
-        return result;
+        return Bukkit.getOnlinePlayers()
+                .stream()
+                .filter(it -> message.contains(ConfigUtil.mainConfig.mention.player.target + it.getName()))
+                .collect(Collectors.toList());
     }
 }

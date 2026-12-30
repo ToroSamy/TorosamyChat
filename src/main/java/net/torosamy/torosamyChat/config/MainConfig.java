@@ -41,5 +41,13 @@ public class MainConfig implements IConfigManage {
             public Integer autoCancelSecond = 90;
         }
     }
-    
+
+    public Bungee bungee = new Bungee();
+    public class Bungee implements IConfigManage {
+        public boolean enabled;
+        public boolean forwardOp;
+        public String channel;
+        public String format;
+        public String eventName;
+    }
 }

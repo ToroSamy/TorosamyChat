@@ -35,3 +35,11 @@ speech-tic-sound: "ENTITY_CAT_AMBIENT"
 speech-tic-sound-volume: 1
 speech-tic-sound-pitch: 1
 speech-tic-distance: 16
+
+bungee:
+  enabled: true
+  forward-op: false
+  event-name: "serverToGroup"
+  channel: "torosamy:bridge"
+  # 不支持颜色
+  format: "[玩家]%player_name%: %message%"

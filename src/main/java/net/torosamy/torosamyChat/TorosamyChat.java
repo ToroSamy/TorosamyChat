@@ -1,6 +1,7 @@
 package net.torosamy.torosamyChat;
 
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
+import net.torosamy.torosamyChat.listeners.BridgeChannel;
 import net.torosamy.torosamyChat.utils.CommandUtil;
 import net.torosamy.torosamyChat.utils.ListenerUtil;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
@@ -22,7 +23,13 @@ public final class TorosamyChat extends JavaPlugin {
         ListenerUtil.registerListener();
         TorosamyChatAPI.reloadChannels();
         TorosamyChatAPI.reloadToggles();
-        
+
+        getServer().getMessenger().registerOutgoingPluginChannel(this, ConfigUtil.mainConfig.bungee.channel);
+        getServer().getMessenger().registerIncomingPluginChannel(this,
+                ConfigUtil.mainConfig.bungee.channel,
+                BridgeChannel.instance
+        );
+
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyChat &a成功开启喵~"));
     }
 
