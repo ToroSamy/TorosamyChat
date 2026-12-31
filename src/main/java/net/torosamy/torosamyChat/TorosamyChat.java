@@ -1,7 +1,8 @@
 package net.torosamy.torosamyChat;
 
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
-import net.torosamy.torosamyChat.listeners.BridgeChannel;
+import net.torosamy.torosamyChat.bridge.BridgeChannel;
+import net.torosamy.torosamyChat.bridge.BridgeClient;
 import net.torosamy.torosamyChat.utils.CommandUtil;
 import net.torosamy.torosamyChat.utils.ListenerUtil;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
@@ -24,17 +25,18 @@ public final class TorosamyChat extends JavaPlugin {
         TorosamyChatAPI.reloadChannels();
         TorosamyChatAPI.reloadToggles();
 
-        getServer().getMessenger().registerOutgoingPluginChannel(this, ConfigUtil.mainConfig.bungee.channel);
-        getServer().getMessenger().registerIncomingPluginChannel(this,
-                ConfigUtil.mainConfig.bungee.channel,
-                BridgeChannel.instance
-        );
+        BridgeClient.getInstance().addListener(BridgeChannel.instance);
+        if (ConfigUtil.mainConfig.bungee.enabled) {
+            BridgeClient.getInstance().start();
+        }
 
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&a插件 &eTorosamyChat &a成功开启喵~"));
     }
 
     @Override
     public void onDisable() {
+        BridgeClient.getInstance().stop();
+        BridgeClient.getInstance().removeListener(BridgeChannel.instance);
         ConfigUtil.saveConfig();
         TorosamyChatAPI.saveToggles();
         Bukkit.getConsoleSender().sendMessage(MessageUtil.component("&b[服务器娘]&c插件 &eTorosamyChat &c成功关闭喵~"));

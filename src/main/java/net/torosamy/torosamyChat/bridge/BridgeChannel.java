@@ -1,4 +1,4 @@
-package net.torosamy.torosamyChat.listeners;
+package net.torosamy.torosamyChat.bridge;
 
 import com.google.gson.JsonObject;
 import net.kyori.adventure.text.Component;
@@ -8,26 +8,22 @@ import net.torosamy.torosamyCore.utils.JsonUtil;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
-import org.bukkit.plugin.messaging.PluginMessageListener;
-import org.jspecify.annotations.NonNull;
 
-public final class BridgeChannel implements PluginMessageListener {
+import java.util.function.Consumer;
+
+public final class BridgeChannel implements Consumer<String> {
     public static final BridgeChannel instance = new BridgeChannel();
 
     private BridgeChannel() {
     }
 
     @Override
-    public void onPluginMessageReceived(@NonNull String channel, @NonNull Player player, byte @NonNull [] message) {
+    public void accept(String json) {
         if (!ConfigUtil.mainConfig.bungee.enabled) {
             return;
         }
 
-        if (!ConfigUtil.mainConfig.bungee.channel.equals(channel)) {
-            return;
-        }
-
-        JsonObject root = JsonUtil.getRoot(message);
+        JsonObject root = JsonUtil.getRoot(json);
         if (root == null) {
             return;
         }
@@ -47,8 +43,7 @@ public final class BridgeChannel implements PluginMessageListener {
             return;
         }
 
-
-        // 调度回主线程：音效、控制台输出、Bungee 转发
+        // 调度回主线程：聊天广播与控制台输出
         Bukkit.getScheduler().runTask(TorosamyChat.getInstance(), () -> {
             Component component = MessageUtil.component(messageText);
             Bukkit.getConsoleSender().sendMessage(component);

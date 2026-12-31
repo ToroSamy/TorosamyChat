@@ -9,6 +9,7 @@ import net.torosamy.torosamyChat.TorosamyChat;
 import net.torosamy.torosamyChat.api.TorosamyChatAPI;
 import net.torosamy.torosamyChat.format.Channel;
 import net.torosamy.torosamyChat.toggle.Toggle;
+import net.torosamy.torosamyChat.bridge.BridgeClient;
 import net.torosamy.torosamyChat.utils.ConfigUtil;
 import net.torosamy.torosamyCore.utils.MessageUtil;
 import org.bukkit.Bukkit;
@@ -18,7 +19,6 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 
-import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 public class ChatFormatListener implements Listener {
@@ -119,7 +119,6 @@ public class ChatFormatListener implements Listener {
 
         root.add("params", params);
 
-        byte[] payload = root.toString().getBytes(StandardCharsets.UTF_8);
-        player.sendPluginMessage(TorosamyChat.getInstance(), ConfigUtil.mainConfig.bungee.channel, payload);
+        BridgeClient.getInstance().send(root.toString());
     }
 }
