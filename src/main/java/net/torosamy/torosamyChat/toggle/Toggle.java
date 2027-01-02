@@ -241,7 +241,7 @@ public class Toggle {
             this.color = ConfigUtil.mainConfig.chatFormat.defaultColor;
         }
         
-        if (!player.hasPermission("torosamychat.gradient.tic")) {
+        if (!player.hasPermission("torosamychat.toggle.gradient")) {
             this.gradientColorsEnable = false;
         }
         

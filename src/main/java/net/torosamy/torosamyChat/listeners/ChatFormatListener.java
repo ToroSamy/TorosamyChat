@@ -116,7 +116,7 @@ public class ChatFormatListener implements Listener {
 
         JsonObject params = new JsonObject();
         params.addProperty("message", PlaceholderAPI.setPlaceholders(player, message));
-
+        params.addProperty("player", player.getName());
         root.add("params", params);
 
         BridgeClient.getInstance().send(root.toString());

@@ -74,11 +74,12 @@ public final class BridgeClient {
         httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(5))
                 .build();
+        String pluginName = TorosamyChat.getInstance().getName();
         scheduler = Executors.newSingleThreadScheduledExecutor(
-                task -> daemonThread(task, "TorosamyChat-Bridge-Scheduler")
+                task -> daemonThread(task, pluginName + "-Bridge-Scheduler")
         );
         sender = Executors.newSingleThreadExecutor(
-                task -> daemonThread(task, "TorosamyChat-Bridge-Sender")
+                task -> daemonThread(task, pluginName + "-Bridge-Sender")
         );
 
         scheduler.execute(this::connect);

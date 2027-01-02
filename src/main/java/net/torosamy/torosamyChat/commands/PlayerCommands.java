@@ -122,7 +122,7 @@ public class PlayerCommands {
     }
 
     @Command(value = "chat gradient toggle")
-    @Permission("torosamychat.gradient.tic")
+    @Permission("torosamychat.toggle.gradient")
     @CommandDescription("切换渐变色状态")
     public void toggleGradient(Player player) {
         if (TorosamyChatAPI.getToggle(player).toggleGradientColors()) {
